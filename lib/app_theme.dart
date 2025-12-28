@@ -9,6 +9,17 @@ class AppTheme {
 
   static ThemeData darkTheme = ThemeData(
     primaryColor: primary,
+    appBarTheme: AppBarThemeData(
+      backgroundColor: black,
+      foregroundColor: primary,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: primary,
+      ),
+    ),
+    scaffoldBackgroundColor: black,
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: primary,
       selectedItemColor: white,
