@@ -1,9 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:islami/app_theme.dart';
+import 'package:islami/tabs/hadeth/hadeth.dart';
+import 'package:islami/widgets/loading_indicator.dart';
 
-class HadethItem extends StatelessWidget {
+class HadethItem extends StatefulWidget {
+  int index;
+
+  HadethItem({required this.index});
+
+  @override
+  State<HadethItem> createState() => _HadethItemState();
+}
+
+class _HadethItemState extends State<HadethItem> {
+  Hadeth? hadeth;
+
   @override
   Widget build(BuildContext context) {
+    if (hadeth == null) {
+      loadHadeth();
+    }
     double screenHeight = MediaQuery.sizeOf(context).height;
     TextTheme textTheme = Theme.of(context).textTheme;
 
@@ -24,12 +41,16 @@ class HadethItem extends StatelessWidget {
                   height: screenHeight * 0.1,
                   fit: BoxFit.fill,
                 ),
-                Text(
-                  'data',
-                  style: textTheme.headlineSmall!.copyWith(
-                    color: AppTheme.black,
+                if (hadeth != null)
+                  Expanded(
+                    child: Text(
+                      hadeth!.title,
+                      style: textTheme.headlineSmall!.copyWith(
+                        color: AppTheme.black,
+                      ),
+                      textAlign: .center,
+                    ),
                   ),
-                ),
                 Image.asset(
                   'assets/images/hadeth_header_right.png',
                   height: screenHeight * 0.1,
@@ -47,15 +68,20 @@ class HadethItem extends StatelessWidget {
                   image: AssetImage('assets/images/hadeth_card_background.png'),
                 ),
               ),
-              child: ListView.separated(
-                itemBuilder: (_, index) => Text(
-                  'data',
-                  style: textTheme.titleMedium!.copyWith(color: AppTheme.black),
-                  textAlign: TextAlign.center,
-                ),
-                separatorBuilder: (_, _) => SizedBox(height: 4),
-                itemCount: 50,
-              ),
+              child: hadeth == null
+                  ? LoadingIndicator(color: AppTheme.black)
+                  : ListView.separated(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      itemBuilder: (_, index) => Text(
+                        hadeth!.content[index],
+                        style: textTheme.titleMedium!.copyWith(
+                          color: AppTheme.black,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      separatorBuilder: (_, _) => SizedBox(height: 4),
+                      itemCount: hadeth!.content.length,
+                    ),
             ),
           ),
           Image.asset(
@@ -66,5 +92,17 @@ class HadethItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> loadHadeth() async {
+    String hadethFileContent = await rootBundle.loadString(
+      'assets/text/h${widget.index + 1}.txt',
+    );
+    List<String> hadethLines = hadethFileContent.split('\n');
+    String title = hadethLines[0];
+    hadethLines.removeAt(0);
+    List<String> content = hadethLines;
+    hadeth = Hadeth(title: title, content: content, num: widget.index + 1);
+    setState(() {});
   }
 }
