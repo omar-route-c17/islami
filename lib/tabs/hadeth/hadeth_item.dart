@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:islami/app_theme.dart';
 import 'package:islami/tabs/hadeth/hadeth.dart';
+import 'package:islami/tabs/hadeth/hadeth_details_screen.dart';
 import 'package:islami/widgets/loading_indicator.dart';
 
 class HadethItem extends StatefulWidget {
@@ -24,72 +25,81 @@ class _HadethItemState extends State<HadethItem> {
     double screenHeight = MediaQuery.sizeOf(context).height;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.primary,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.only(top: 12, left: 8, right: 8),
-            child: Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                Image.asset(
-                  'assets/images/hadeth_header_left.png',
-                  height: screenHeight * 0.1,
-                  fit: BoxFit.fill,
-                ),
-                if (hadeth != null)
-                  Expanded(
-                    child: Text(
-                      hadeth!.title,
-                      style: textTheme.headlineSmall!.copyWith(
-                        color: AppTheme.black,
-                      ),
-                      textAlign: .center,
-                    ),
+    return InkWell(
+      onTap: () {
+        Navigator.of(
+          context,
+        ).pushNamed(HadethDetailsScreen.routeName, arguments: hadeth);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppTheme.primary,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: 12, left: 8, right: 8),
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Image.asset(
+                    'assets/images/hadeth_header_left.png',
+                    height: screenHeight * 0.1,
+                    fit: BoxFit.fill,
                   ),
-                Image.asset(
-                  'assets/images/hadeth_header_right.png',
-                  height: screenHeight * 0.1,
-                  fit: BoxFit.fill,
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Container(
-              height: double.infinity,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage('assets/images/hadeth_card_background.png'),
-                ),
-              ),
-              child: hadeth == null
-                  ? LoadingIndicator(color: AppTheme.black)
-                  : ListView.separated(
-                      padding: EdgeInsets.symmetric(horizontal: 20),
-                      itemBuilder: (_, index) => Text(
-                        hadeth!.content[index],
-                        style: textTheme.titleMedium!.copyWith(
+                  if (hadeth != null)
+                    Expanded(
+                      child: Text(
+                        hadeth!.title,
+                        style: textTheme.headlineSmall!.copyWith(
                           color: AppTheme.black,
                         ),
-                        textAlign: TextAlign.center,
+                        textAlign: .center,
                       ),
-                      separatorBuilder: (_, _) => SizedBox(height: 4),
-                      itemCount: hadeth!.content.length,
                     ),
+                  Image.asset(
+                    'assets/images/hadeth_header_right.png',
+                    height: screenHeight * 0.1,
+                    fit: BoxFit.fill,
+                  ),
+                ],
+              ),
             ),
-          ),
-          Image.asset(
-            'assets/images/hadeth_footer.png',
-            width: double.infinity,
-            fit: BoxFit.fill,
-          ),
-        ],
+            Expanded(
+              child: Container(
+                height: double.infinity,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage(
+                      'assets/images/hadeth_card_background.png',
+                    ),
+                  ),
+                ),
+                child: hadeth == null
+                    ? LoadingIndicator(color: AppTheme.black)
+                    : ListView.separated(
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        itemBuilder: (_, index) => Text(
+                          hadeth!.content[index],
+                          style: textTheme.titleMedium!.copyWith(
+                            color: AppTheme.black,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        separatorBuilder: (_, _) => SizedBox(height: 4),
+                        itemCount: hadeth!.content.length,
+                      ),
+              ),
+            ),
+            Image.asset(
+              'assets/images/hadeth_footer.png',
+              width: double.infinity,
+              fit: BoxFit.fill,
+            ),
+          ],
+        ),
       ),
     );
   }
