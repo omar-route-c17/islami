@@ -56,10 +56,14 @@ class _QuranTabState extends State<QuranTab> {
               Sura sura = QuranService.suraSearchResults[index];
 
               return InkWell(
-                onTap: () {
-                  Navigator.of(
+                onTap: () async {
+                  QuranService.addSuraToMostRecently(sura);
+
+                  await Navigator.of(
                     context,
                   ).pushNamed(SuraDetailsScreen.routeName, arguments: sura);
+
+                  setState(() {});
                 },
                 child: SuraItem(sura),
               );

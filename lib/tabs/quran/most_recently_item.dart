@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:islami/app_theme.dart';
+import 'package:islami/tabs/quran/sura.dart';
 import 'package:islami/tabs/quran/sura_details_screen.dart';
 
 class MostRecentlyItem extends StatelessWidget {
+  Sura sura;
+
+  MostRecentlyItem(this.sura);
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -10,7 +15,9 @@ class MostRecentlyItem extends StatelessWidget {
 
     return InkWell(
       onTap: () {
-        Navigator.of(context).pushNamed(SuraDetailsScreen.routeName);
+        Navigator.of(
+          context,
+        ).pushNamed(SuraDetailsScreen.routeName, arguments: sura);
       },
       child: Container(
         height: double.infinity,
@@ -27,19 +34,19 @@ class MostRecentlyItem extends StatelessWidget {
               mainAxisAlignment: .spaceEvenly,
               children: [
                 Text(
-                  'Al-Anbiya',
+                  sura.englishName,
                   style: textTheme.headlineSmall!.copyWith(
                     color: AppTheme.black,
                   ),
                 ),
                 Text(
-                  'الأنبياء',
+                  sura.arabicName,
                   style: textTheme.headlineSmall!.copyWith(
                     color: AppTheme.black,
                   ),
                 ),
                 Text(
-                  '112 Verses',
+                  '${sura.ayatCount} Verses',
                   style: textTheme.titleSmall!.copyWith(color: AppTheme.black),
                 ),
               ],
